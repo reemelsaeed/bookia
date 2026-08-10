@@ -1,11 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pokia_app/core/api/api_services.dart';
 import 'package:pokia_app/core/routs/routes.dart';
-import 'package:pokia_app/features/authentication/screens/login_screen.dart';
-import 'package:pokia_app/features/authentication/screens/signUp_screen.dart';
-import 'package:pokia_app/features/authentication/screens/splash_screen.dart';
+import 'package:pokia_app/features/authentication/data/repo/login_repo.dart';
+import 'package:pokia_app/features/authentication/presentation/login_screen.dart';
+import 'package:pokia_app/features/authentication/presentation/signUp_screen.dart';
+import 'package:pokia_app/features/authentication/presentation/start_screen.dart';
+import 'package:pokia_app/features/dashboard/presentation/screens/home_screen.dart';
 
-void main() {
+late final ApiServices apiService;
+late final AuthRepository authRepository;
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  apiService = ApiServices();
+  await apiService.loadToken();
+  authRepository = AuthRepository(apiService);
+
   runApp(const MyApp());
 }
 
@@ -32,6 +44,8 @@ class MyApp extends StatelessWidget {
               return MaterialPageRoute(builder: (context) => SignupScreen());
             case Routes.splashscreen:
               return MaterialPageRoute(builder: (context) => SplashScreen());
+            case Routes.homeScreen:
+              return MaterialPageRoute(builder: (context) => HomeScreen());
           }
         },
       ),
